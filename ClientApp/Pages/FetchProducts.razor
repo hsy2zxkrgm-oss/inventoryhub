@@ -30,7 +30,7 @@ string? errorMessage;
     try
     {
         products = await Http.GetFromJsonAsync<Product[]>(
-            "http://localhost:5185/api/products"
+            "http://localhost:5185/api/productlist"
         );
     }
     catch (HttpRequestException)

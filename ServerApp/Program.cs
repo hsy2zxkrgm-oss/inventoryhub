@@ -1,25 +1,23 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// 1️⃣ Register CORS services
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowClient",
-        policy =>
-        {
-            policy
-                .WithOrigins("http://localhost:5068")
-                .AllowAnyHeader()
-                .AllowAnyMethod();
-        });
+    options.AddDefaultPolicy(policy =>
+    {
+        policy
+            .AllowAnyOrigin()
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    });
 });
 
 var app = builder.Build();
 
 // 2️⃣ Use CORS BEFORE mapping endpoints
-app.UseCors("AllowClient");
+app.UseCors();
 
 // 3️⃣ API endpoint
-app.MapGet("/api/products", () =>
+app.MapGet("/api/productlist", () =>
 {
     return new[]
     {
