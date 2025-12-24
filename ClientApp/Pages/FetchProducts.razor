@@ -1,0 +1,58 @@
+@page "/fetchproducts"
+@inject HttpClient Http
+
+<h3>Product List</h3>
+
+<ul>
+    @if (errorMessage != null)
+{
+    <p style="color:red">@errorMessage</p>
+}
+else if (products != null)
+{
+    foreach (var product in products)
+    {
+        <li>@product.Name - $@product.Price</li>
+    }
+}
+else
+{
+    <li>Loading...</li>
+}
+
+</ul>
+
+@code {
+    private Product[]? products;
+string? errorMessage;
+    protected override async Task OnInitializedAsync()
+{
+    try
+    {
+        products = await Http.GetFromJsonAsync<Product[]>(
+            "http://localhost:5185/api/products"
+        );
+    }
+    catch (HttpRequestException)
+    {
+        errorMessage = "Unable to reach the server. Please try again later.";
+    }
+    catch (NotSupportedException)
+    {
+        errorMessage = "The server returned an unsupported response.";
+    }
+    catch (Exception)
+    {
+        errorMessage = "An unexpected error occurred.";
+    }
+}
+
+
+    public class Product
+    {
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public double Price { get; set; }
+        public int Stock { get; set; }
+    }
+}
