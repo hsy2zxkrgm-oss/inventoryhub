@@ -1,6 +1,9 @@
 @page "/fetchproducts"
 @inject HttpClient Http
 
+// Copilot assisted in generating the HttpClient integration logic
+// and suggested error handling for API failures and JSON deserialization.
+
 <h3>Product List</h3>
 
 <ul>
@@ -21,6 +24,9 @@ else
 }
 
 </ul>
+
+// OnInitializedAsync ensures the API call is made once,
+// avoiding redundant network requests on re-render.
 
 @code {
     private Product[]? products;
