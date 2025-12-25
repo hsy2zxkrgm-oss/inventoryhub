@@ -21,8 +21,22 @@ app.MapGet("/api/productlist", () =>
 {
     return new[]
     {
-        new { id = 1, name = "Laptop", price = 1200.5, stock = 25 },
-        new { id = 2, name = "Headphones", price = 50.0, stock = 100 }
+        new
+        {
+            Id = 1,
+            Name = "Laptop",
+            Price = 1200.50,
+            Stock = 25,
+            Category = new { Id = 101, Name = "Electronics" }
+        },
+        new
+        {
+            Id = 2,
+            Name = "Headphones",
+            Price = 50.00,
+            Stock = 100,
+            Category = new { Id = 102, Name = "Accessories" }
+        }
     };
 });
 
